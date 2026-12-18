@@ -3,7 +3,6 @@ name: bop
 description: Opens or closes the Bop desktop pet, lists installed pets, switches the active pet, installs a pet from a local folder, or explains how to install the Bop app (setup).
 argument-hint: "[setup | list | use <id> | install <folder> | stop]"
 disable-model-invocation: true
-allowed-tools: Bash(sh "${CLAUDE_PLUGIN_ROOT}/scripts/bop.sh" toggle), Bash(sh "${CLAUDE_PLUGIN_ROOT}/scripts/bop.sh" stop), Bash(sh "${CLAUDE_PLUGIN_ROOT}/scripts/bop.sh" list), Bash(sh "${CLAUDE_PLUGIN_ROOT}/scripts/bop.sh" use *), Bash(sh "${CLAUDE_PLUGIN_ROOT}/scripts/bop.sh" install *), PowerShell(powershell -NoProfile -ExecutionPolicy Bypass -File "${CLAUDE_PLUGIN_ROOT}/scripts/bop.ps1" toggle), PowerShell(powershell -NoProfile -ExecutionPolicy Bypass -File "${CLAUDE_PLUGIN_ROOT}/scripts/bop.ps1" stop), PowerShell(powershell -NoProfile -ExecutionPolicy Bypass -File "${CLAUDE_PLUGIN_ROOT}/scripts/bop.ps1" list), PowerShell(powershell -NoProfile -ExecutionPolicy Bypass -File "${CLAUDE_PLUGIN_ROOT}/scripts/bop.ps1" use *), PowerShell(powershell -NoProfile -ExecutionPolicy Bypass -File "${CLAUDE_PLUGIN_ROOT}/scripts/bop.ps1" install *)
 ---
 
 # Bop
@@ -20,8 +19,8 @@ request to the Bop app. Do not do anything else, and do not read or change other
 
 Use the Bash tool when it is available. Write the prefix exactly as above, then the arguments.
 
-Run the command on its own: no `cd`, no existence check, no pipes or `;`, so it matches the
-permissions this skill grants. If the script reports that the Bop app is not installed, show its
+Run the command on its own: no `cd`, no existence check, no pipes or `;`, so the user sees one
+plain command to approve. If the script reports that the Bop app is not installed, show its
 message to the user as it is, then stop. Do not try to download, build or find the app any
 other way.
 

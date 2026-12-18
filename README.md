@@ -12,7 +12,7 @@ the same format as Codex pets.
 
 The default pet is Pitir, a small mandarin drawn entirely by Bop's own drawing engine.
 
-> **Status:** early release (0.2.0). Windows is the most tested platform; macOS and Linux builds
+> **Status:** early release (0.3.0). Windows is the most tested platform; macOS and Linux builds
 > are produced by CI but have had little real-world use. Please report problems in
 > [Issues](https://github.com/AlperenGonuk/bop/issues).
 
@@ -69,14 +69,15 @@ whether to switch to it.
 
 ## What the plugin runs
 
-The plugin is this repository: the skills, the hooks, two small scripts and the source of the
-Bop app. It contains no executables and never downloads anything. The Bop app is built from the
+The plugin is the [`plugin/`](plugin/) folder of this repository: the skills, the hooks and two
+small scripts. The rest of the repository is the source of the Bop app. The plugin contains no
+executables and never downloads anything. The Bop app is built from the
 Rust/Tauri source in [`app/`](app/) by [GitHub Actions](.github/workflows/release.yml) and
 attached to each [GitHub release](https://github.com/AlperenGonuk/bop/releases), together with a
 `SHA256SUMS` file. You download and open it yourself (see [Install](#install)).
 
-The skills run the app only through [`scripts/bop.sh`](scripts/bop.sh) (or
-[`scripts/bop.ps1`](scripts/bop.ps1) on Windows without Git Bash). The script runs
+The skills run the app only through [`plugin/scripts/bop.sh`](plugin/scripts/bop.sh) (or
+[`plugin/scripts/bop.ps1`](plugin/scripts/bop.ps1) on Windows without Git Bash). The script runs
 `~/.bop/bin/bop` (`bop.exe` on Windows) with the skill's arguments, or prints how to install the
 app if it is not there.
 
@@ -84,21 +85,21 @@ To check a downloaded file, compare it with `SHA256SUMS` from the release page:
 
 ```sh
 sha256sum -c --ignore-missing SHA256SUMS        # Linux
-shasum -a 256 bop-0.2.0-macos-arm64           # macOS: compare with the line in SHA256SUMS
+shasum -a 256 bop-0.3.0-macos-arm64           # macOS: compare with the line in SHA256SUMS
 ```
 
 ```powershell
-Get-FileHash .\bop-0.2.0-windows-x64.exe -Algorithm SHA256   # Windows
+Get-FileHash .\bop-0.3.0-windows-x64.exe -Algorithm SHA256   # Windows
 ```
 
 ## How the hooks work
 
-[`hooks/hooks.json`](hooks/hooks.json) registers one asynchronous hook for each Claude Code event
+[`plugin/hooks/hooks.json`](plugin/hooks/hooks.json) registers one asynchronous hook for each Claude Code event
 the pet shows (session start and end, prompt, tool use, permission request, notification, stop).
 Each hook runs a short script with one argument, the event name:
 
-- [`hooks/bop-hook.sh`](hooks/bop-hook.sh) on macOS, Linux and Windows with Git Bash;
-- [`hooks/bop-hook.ps1`](hooks/bop-hook.ps1) on Windows without Git Bash, where Claude Code runs
+- [`plugin/hooks/bop-hook.sh`](plugin/hooks/bop-hook.sh) on macOS, Linux and Windows with Git Bash;
+- [`plugin/hooks/bop-hook.ps1`](plugin/hooks/bop-hook.ps1) on Windows without Git Bash, where Claude Code runs
   hooks with PowerShell.
 
 If the Bop app is installed in `~/.bop/bin/`, the script runs `bop hook <event>`, which reads the event JSON from

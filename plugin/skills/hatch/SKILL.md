@@ -1,7 +1,6 @@
 ---
 name: hatch
 description: Creates a new pet for the Bop desktop pet app by describing it as a JSON spec and letting the Bop app draw every animation frame with code (no image generation). Use when the user wants to make, create, design, draw or hatch a new Bop pet or mascot, for example "Let's make a new Bop pet!", "make me a blue cat pet", or "hatch a ghost for Bop".
-allowed-tools: Bash(sh "${CLAUDE_PLUGIN_ROOT}/scripts/bop.sh" hatch *), Bash(sh "${CLAUDE_PLUGIN_ROOT}/scripts/bop.sh" install *), Bash(sh "${CLAUDE_PLUGIN_ROOT}/scripts/bop.sh" use *), PowerShell(powershell -NoProfile -ExecutionPolicy Bypass -File "${CLAUDE_PLUGIN_ROOT}/scripts/bop.ps1" hatch *), PowerShell(powershell -NoProfile -ExecutionPolicy Bypass -File "${CLAUDE_PLUGIN_ROOT}/scripts/bop.ps1" install *), PowerShell(powershell -NoProfile -ExecutionPolicy Bypass -File "${CLAUDE_PLUGIN_ROOT}/scripts/bop.ps1" use *)
 ---
 
 # Hatch a Bop pet
@@ -19,8 +18,8 @@ draw pixels by hand except through the spec's pixel-map escape hatch.
 
 Use the Bash tool when it is available. Write the prefix exactly as above, then the arguments.
 
-Run each app command on its own: no `cd`, no existence check, no pipes or `;`, so it matches
-the permissions this skill grants. If the script reports that the Bop app is not installed,
+Run each app command on its own: no `cd`, no existence check, no pipes or `;`, so the user sees
+one plain command to approve. If the script reports that the Bop app is not installed,
 show its message to the user as it is, then stop. Do not try to download, build or find the app
 any other way.
 

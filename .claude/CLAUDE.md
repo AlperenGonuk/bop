@@ -24,7 +24,7 @@ Read docs/STATUS.md, then docs/PLAN.md; PROJECT.md and docs/SPRITE.md when neede
   16). Technology: Tauri (Rust + HTML/CSS/JS); ask before adding a dependency.
 - Do not modify sprite files in `dev-pets/` or pets that come from elsewhere. Johnny lives only
   locally in `dev-pets/johnny/` and never enters the repository. `app/src-tauri/default-pet/` is
-  engine output: it is regenerated from `skills/hatch/examples/pitir.json` and never edited
+  engine output: it is regenerated from `plugin/skills/hatch/examples/pitir.json` and never edited
   by hand (DECISIONS 31).
 - The pet chat's (`claude -p`) tools are only those in DECISIONS 18–20: in a trusted folder only
   file reading (`Read`, `Glob`, `Grep`), in an untrusted chat only `WebSearch` (in the empty pet

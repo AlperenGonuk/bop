@@ -26,7 +26,7 @@
 ```
 PLUGIN (Claude Code)
   /bop skill ──► bop.exe (toggle, list, use, install)
-  hooks.json ──► hooks/bop-hook.sh|.ps1 ──► bop hook <event> ──► ~/.bop/state.json
+  hooks.json ──► plugin/hooks/bop-hook.sh|.ps1 ──► bop hook <event> ──► ~/.bop/state.json
                  (silent exit if no exe)           (atomic write)        │
                                                                              ▼
 APP (Tauri, built by GitHub Actions, downloaded from Releases)
@@ -65,7 +65,7 @@ Pet folder: `~/.bop/pets/<id>/`
 - Development pets (`dev-pets/`) stay local and never enter the repository.
 - "Claude" is a trademark of Anthropic; the README carries a "not official" note.
 - License: code MIT. The default pet Pitir is drawn by code
-  (`skills/hatch/examples/pitir.json`), same license.
+  (`plugin/skills/hatch/examples/pitir.json`), same license.
 
 ## Documentation system
 

@@ -1,8 +1,8 @@
 {
   "name": "bop",
   "displayName": "Bop",
-  "version": "0.2.0",
-  "description": "A desktop pet for Claude Code: it shows what Claude is doing and you can chat with it.",
+  "version": "0.3.0",
+  "description": "A desktop pet for Claude Code: it shows what Claude is doing.",
   "author": {
     "name": "Alperen",
     "url": "https://github.com/AlperenGonuk"
@@ -19,5 +19,8 @@
   "icon": "./assets/icon.png",
   "documentationUrl": "https://github.com/AlperenGonuk/bop#readme",
   "supportUrl": "https://github.com/AlperenGonuk/bop/issues",
-  "privacyPolicyUrl": "https://github.com/AlperenGonuk/bop/blob/main/PRIVACY.md"
+  "privacyPolicyUrl": "https://github.com/AlperenGonuk/bop/blob/main/PRIVACY.md",
+  "network": {
+    "hosts": []
+  }
 }

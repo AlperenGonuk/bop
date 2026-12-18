@@ -51,14 +51,14 @@ jobs:
 
       - name: Check app and hook script syntax (sh)
         run: |
-          sh -n scripts/bop.sh
-          sh -n hooks/bop-hook.sh
+          sh -n plugin/scripts/bop.sh
+          sh -n plugin/hooks/bop-hook.sh
 
       - name: Check app and hook script syntax (PowerShell 5.1)
         if: runner.os == 'Windows'
         shell: powershell
         run: |
-          foreach ($file in 'scripts/bop.ps1', 'hooks/bop-hook.ps1') {
+          foreach ($file in 'plugin/scripts/bop.ps1', 'plugin/hooks/bop-hook.ps1') {
             $errors = $null
             [void][System.Management.Automation.Language.Parser]::ParseFile("$PWD/$file", [ref]$null, [ref]$errors)
             if ($errors) { $errors; exit 1 }
